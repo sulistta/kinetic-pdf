@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KineticPDF - Processing Document</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#fff7f6",
+              "error-container": "#fe8983",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#3c3650",
+              "secondary-fixed": "#e4e2e6",
+              "on-secondary-container": "#515155",
+              "surface-container-highest": "#dbe4e7",
+              "secondary": "#5f5f62",
+              "on-secondary": "#faf8fc",
+              "tertiary-fixed": "#dfd5f7",
+              "on-primary-fixed-variant": "#0050d4",
+              "surface": "#f8f9fa",
+              "surface-bright": "#f8f9fa",
+              "error-dim": "#4e0309",
+              "primary-fixed-dim": "#c7d3ff",
+              "on-surface-variant": "#586064",
+              "surface-container-high": "#e2e9ec",
+              "on-primary-container": "#0048bf",
+              "surface-variant": "#dbe4e7",
+              "on-secondary-fixed": "#3f3f43",
+              "surface-container": "#eaeff1",
+              "on-primary": "#f8f7ff",
+              "on-background": "#2b3437",
+              "on-primary-fixed": "#003798",
+              "primary-container": "#dbe1ff",
+              "surface-dim": "#d1dce0",
+              "surface-tint": "#0053db",
+              "tertiary-container": "#dfd5f7",
+              "background": "#f8f9fa",
+              "on-secondary-fixed-variant": "#5b5b5f",
+              "primary-dim": "#0048c1",
+              "inverse-primary": "#618bff",
+              "primary-fixed": "#dbe1ff",
+              "on-surface": "#2b3437",
+              "inverse-on-surface": "#9b9d9e",
+              "outline-variant": "#abb3b7",
+              "inverse-surface": "#0c0f10",
+              "on-tertiary-container": "#4f4964",
+              "secondary-container": "#e4e2e6",
+              "primary": "#0053db",
+              "secondary-dim": "#535356",
+              "surface-container-low": "#f1f4f6",
+              "secondary-fixed-dim": "#d5d3d8",
+              "tertiary-fixed-dim": "#d0c7e8",
+              "on-tertiary-fixed-variant": "#59526e",
+              "outline": "#737c7f",
+              "error": "#9f403d",
+              "on-error-container": "#752121",
+              "on-tertiary": "#fdf7ff",
+              "tertiary-dim": "#564f6b",
+              "tertiary": "#625b77"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #0053db 0%, #0048c1 100%);
+        }
+        .glass-panel {
+            background: rgba(219, 228, 231, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-hidden">
+<!-- TopNavBar -->
+<nav class="flex items-center justify-between px-6 w-full sticky top-0 z-50 bg-white dark:bg-slate-900 h-14 border-b border-slate-200/50 dark:border-slate-800/50 shadow-sm opacity-50 pointer-events-none">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-700 dark:text-blue-400">KineticPDF</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 font-medium text-sm" href="#">File</a>
+<a class="text-slate-500 font-medium text-sm" href="#">Edit</a>
+<a class="text-slate-500 font-medium text-sm" href="#">View</a>
+<a class="text-slate-500 font-medium text-sm" href="#">Help</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 mr-4 border-r border-slate-200 pr-4">
+<button class="p-1 text-slate-400"><span class="material-symbols-outlined" data-icon="undo">undo</span></button>
+<button class="p-1 text-slate-400"><span class="material-symbols-outlined" data-icon="redo">redo</span></button>
+</div>
+<button class="px-4 py-1.5 rounded text-sm font-medium text-slate-500 bg-slate-100">Save</button>
+<button class="px-4 py-1.5 rounded text-sm font-medium text-white kinetic-gradient">Export</button>
+</div>
+</nav>
+<div class="flex h-[calc(100vh-3.5rem)] overflow-hidden">
+<!-- Left SideNavBar (Manage Pages) -->
+<aside class="flex flex-col h-full sticky left-0 overflow-y-auto h-screen w-64 border-r border-slate-200/50 dark:border-slate-800/50 bg-slate-50 dark:bg-slate-950 opacity-50 pointer-events-none">
+<div class="p-6">
+<h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Manage Pages</h2>
+<p class="text-[10px] text-slate-400 mt-1">Document Overview</p>
+</div>
+<div class="flex flex-col gap-1 px-4">
+<div class="flex items-center gap-3 px-3 py-2 text-blue-600 border-r-2 border-blue-600 bg-blue-50/50">
+<span class="material-symbols-outlined text-xl" data-icon="grid_view">grid_view</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Thumbnails</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-400">
+<span class="material-symbols-outlined text-xl" data-icon="layers">layers</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Layers</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-400">
+<span class="material-symbols-outlined text-xl" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Comments</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-slate-400">
+<span class="material-symbols-outlined text-xl" data-icon="bookmark">bookmark</span>
+<span class="text-xs font-semibold uppercase tracking-wider">Bookmarks</span>
+</div>
+</div>
+<div class="mt-auto p-4">
+<button class="w-full py-2 bg-slate-200 text-slate-500 rounded text-xs font-bold uppercase tracking-widest">Add Page</button>
+</div>
+</aside>
+<!-- Main Content Area (Workspace) -->
+<main class="flex-1 bg-surface relative overflow-hidden flex flex-col items-center justify-center">
+<!-- Blurred Background Content (Empty State Simulation) -->
+<div class="absolute inset-0 flex flex-col items-center justify-center blur-sm opacity-20 select-none">
+<div class="w-96 h-[500px] bg-white shadow-xl rounded-lg border border-outline-variant/15 flex flex-col items-center justify-center p-12 text-center">
+<span class="material-symbols-outlined text-6xl text-slate-200 mb-6" data-icon="description">description</span>
+<div class="h-4 w-48 bg-slate-100 rounded-full mb-3"></div>
+<div class="h-3 w-32 bg-slate-50 rounded-full"></div>
+</div>
+</div>
+<!-- Loading Overlay -->
+<div class="z-10 flex flex-col items-center max-w-md w-full px-8">
+<div class="mb-8 relative">
+<div class="w-20 h-20 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary animate-pulse" data-icon="auto_stories">auto_stories</span>
+</div>
+<!-- Decorative Ring -->
+<div class="absolute inset-0 border-4 border-primary/10 rounded-full scale-125"></div>
+</div>
+<h1 class="text-on-surface font-headline text-2xl font-bold tracking-tight mb-2">Processing your document...</h1>
+<p class="text-on-surface-variant body-md mb-8 text-center">Optimizing layers and rendering high-fidelity previews for your Kinetic Canvas.</p>
+<!-- Progress Bar Container -->
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden relative">
+<!-- Animated Progress Indicator -->
+<div class="absolute top-0 left-0 h-full bg-primary rounded-full transition-all duration-500 ease-out" style="width: 65%;"></div>
+</div>
+<div class="flex justify-between w-full mt-3">
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Analyzing Structure</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">65%</span>
+</div>
+<!-- Status Tags -->
+<div class="mt-12 flex flex-wrap justify-center gap-3">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full border border-outline-variant/10">
+<span class="material-symbols-outlined text-sm text-green-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] font-semibold text-on-surface-variant">File Uploaded</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-primary-container/30 rounded-full border border-primary/10">
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></div>
+<span class="text-[10px] font-semibold text-primary">Processing Fonts</span>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full border border-outline-variant/10 opacity-50">
+<span class="material-symbols-outlined text-sm text-slate-300" data-icon="circle">circle</span>
+<span class="text-[10px] font-semibold text-on-surface-variant">Ready to Edit</span>
+</div>
+</div>
+</div>
+<!-- Floating Precision Bar (Disabled/Loading State) -->
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex items-center gap-4 px-6 py-3 glass-panel rounded-full shadow-2xl border border-white/20 opacity-40 pointer-events-none">
+<span class="material-symbols-outlined p-2 text-slate-500" data-icon="mouse">mouse</span>
+<div class="w-px h-6 bg-slate-300/50"></div>
+<span class="material-symbols-outlined p-2 text-slate-500" data-icon="edit">edit</span>
+<span class="material-symbols-outlined p-2 text-slate-500" data-icon="text_fields">text_fields</span>
+<span class="material-symbols-outlined p-2 text-slate-500" data-icon="add_comment">add_comment</span>
+<div class="w-px h-6 bg-slate-300/50"></div>
+<span class="material-symbols-outlined p-2 text-slate-500" data-icon="zoom_in">zoom_in</span>
+</div>
+</main>
+<!-- Right SideNavBar (Properties) -->
+<aside class="flex flex-col h-full sticky right-0 overflow-y-auto h-screen w-72 border-l border-slate-200/50 dark:border-slate-800/50 bg-slate-50 dark:bg-slate-950 opacity-50 pointer-events-none">
+<div class="p-6">
+<h2 class="text-sm font-medium text-on-surface">Properties</h2>
+<p class="text-xs text-on-surface-variant">Contextual Tools</p>
+</div>
+<div class="flex border-b border-slate-200/50">
+<button class="flex-1 py-3 text-sm font-medium text-blue-600 border-b-2 border-blue-600">Format</button>
+<button class="flex-1 py-3 text-sm font-medium text-slate-500">Annotate</button>
+<button class="flex-1 py-3 text-sm font-medium text-slate-500">Objects</button>
+</div>
+<div class="p-6 space-y-6">
+<div class="space-y-2">
+<div class="h-3 w-1/3 bg-slate-200 rounded"></div>
+<div class="h-10 w-full bg-white rounded border border-slate-100"></div>
+</div>
+<div class="space-y-2">
+<div class="h-3 w-1/4 bg-slate-200 rounded"></div>
+<div class="grid grid-cols-2 gap-2">
+<div class="h-10 bg-white rounded border border-slate-100"></div>
+<div class="h-10 bg-white rounded border border-slate-100"></div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Background Subtle Textures (Decorative) -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-[0.03]">
+<svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+<filter id="noise">
+<feturbulence basefrequency="0.65" numoctaves="3" stitchtiles="stitch" type="fractalNoise"></feturbulence>
+</filter>
+<rect filter="url(#noise)" height="100%" width="100%"></rect>
+</svg>
+</div>
+</body></html>

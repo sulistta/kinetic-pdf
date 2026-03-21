@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KineticPDF - Q4_Report_2024.pdf</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#fff7f6",
+              "error-container": "#fe8983",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#3c3650",
+              "secondary-fixed": "#e4e2e6",
+              "on-secondary-container": "#515155",
+              "surface-container-highest": "#dbe4e7",
+              "secondary": "#5f5f62",
+              "on-secondary": "#faf8fc",
+              "tertiary-fixed": "#dfd5f7",
+              "on-primary-fixed-variant": "#0050d4",
+              "surface": "#f8f9fa",
+              "surface-bright": "#f8f9fa",
+              "error-dim": "#4e0309",
+              "primary-fixed-dim": "#c7d3ff",
+              "on-surface-variant": "#586064",
+              "surface-container-high": "#e2e9ec",
+              "on-primary-container": "#0048bf",
+              "surface-variant": "#dbe4e7",
+              "on-secondary-fixed": "#3f3f43",
+              "surface-container": "#eaeff1",
+              "on-primary": "#f8f7ff",
+              "on-background": "#2b3437",
+              "on-primary-fixed": "#003798",
+              "primary-container": "#dbe1ff",
+              "surface-dim": "#d1dce0",
+              "surface-tint": "#0053db",
+              "tertiary-container": "#dfd5f7",
+              "background": "#f8f9fa",
+              "on-secondary-fixed-variant": "#5b5b5f",
+              "primary-dim": "#0048c1",
+              "inverse-primary": "#618bff",
+              "primary-fixed": "#dbe1ff",
+              "on-surface": "#2b3437",
+              "inverse-on-surface": "#9b9d9e",
+              "outline-variant": "#abb3b7",
+              "inverse-surface": "#0c0f10",
+              "on-tertiary-container": "#4f4964",
+              "secondary-container": "#e4e2e6",
+              "primary": "#0053db",
+              "secondary-dim": "#535356",
+              "surface-container-low": "#f1f4f6",
+              "secondary-fixed-dim": "#d5d3d8",
+              "tertiary-fixed-dim": "#d0c7e8",
+              "on-tertiary-fixed-variant": "#59526e",
+              "outline": "#737c7f",
+              "error": "#9f403d",
+              "on-error-container": "#752121",
+              "on-tertiary": "#fdf7ff",
+              "tertiary-dim": "#564f6b",
+              "tertiary": "#625b77"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .canvas-shadow {
+            box-shadow: 0 8px 24px rgba(43, 52, 55, 0.06);
+        }
+        .glass-toolbar {
+            background: rgba(219, 228, 231, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #abb3b7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between px-6 w-full sticky top-0 z-50 bg-white dark:bg-slate-900 h-14 border-b border-slate-200/50 shadow-sm">
+<div class="flex items-center gap-6">
+<span class="text-xl font-bold tracking-tighter text-blue-700 dark:text-blue-400">KineticPDF</span>
+<nav class="hidden md:flex items-center gap-4">
+<span class="text-slate-500 font-medium text-sm hover:bg-slate-100 px-2 py-1 rounded transition-colors cursor-pointer">File</span>
+<span class="text-slate-500 font-medium text-sm hover:bg-slate-100 px-2 py-1 rounded transition-colors cursor-pointer">Edit</span>
+<span class="text-slate-500 font-medium text-sm hover:bg-slate-100 px-2 py-1 rounded transition-colors cursor-pointer">View</span>
+<span class="text-slate-500 font-medium text-sm hover:bg-slate-100 px-2 py-1 rounded transition-colors cursor-pointer">Help</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 border-r border-slate-200 pr-4 mr-2">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded transition-transform active:scale-90">
+<span class="material-symbols-outlined">undo</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded transition-transform active:scale-90">
+<span class="material-symbols-outlined">redo</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 rounded transition-colors">Save</button>
+<button class="px-4 py-1.5 text-sm font-semibold text-white bg-gradient-to-br from-primary to-primary-dim rounded shadow-sm hover:opacity-90 transition-transform active:scale-95">Export</button>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Left SideNavBar (Thumbnails) -->
+<aside class="flex flex-col h-full sticky left-0 overflow-y-auto h-screen w-64 border-r border-slate-200/50 bg-slate-50">
+<div class="p-5">
+<h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-6">Document Overview</h3>
+<div class="space-y-6">
+<!-- Page 1 Active -->
+<div class="relative group cursor-pointer">
+<div class="aspect-[3/4] bg-white rounded shadow-sm ring-2 ring-primary p-2 overflow-hidden transition-all">
+<img class="w-full h-full object-cover opacity-80" data-alt="Thumbnail of document page one with text and charts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMkAzCaAXv6gr5kINgwsFUR1KVtitRgkzdc9KJMF7_hPxjfGS-oUyVMEH-Q047Yia6oLpjmwx-X2PU9loIreDYepRgthQzUyEyKIlqXShzYA1fPlqeW-ACgqGKV8jB7k-6D_AOy9CqWVOexMTv2eXZ0FoOpDDn60PzRhw3U0PwREoNtrPH0xOeHrLb602ZukEGtHif8_7PxL21DFauN_7zCCRJdMBUM6O7yV32tfvw9FRgN0dZ_BCqucIQ74iKUR_OrmAgKFdFjNw"/>
+</div>
+<span class="block mt-2 text-[10px] font-bold text-primary text-center">PAGE 1</span>
+</div>
+<!-- Page 2 -->
+<div class="relative group cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
+<div class="aspect-[3/4] bg-white rounded shadow-sm p-2 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Thumbnail of document page two with table data" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGHLZGPWb8bDbohKJRn17IG4-noEkyZkW9P5gRrAlXvrJiIMIAtBW8fiE9EfMgHE3zfjsnsP4kgRS1FK0qRGmML_W-RRhq8Nsuyl8FSPe4yHLBFv-K-Cm2FaRnj9C2b9JSqBjczLgXQAyxs27SgXRt31j2Epazyg-GNpDk9DjSOyace1ROmNrBwyxLAXFYJlfru3-YSeyI9CrjCbG6VdqbSatv5tJz2HmBGfZHbNcCPaa8263PJY1CaJELtO-TQyDzjpWEgDehxAg"/>
+</div>
+<span class="block mt-2 text-[10px] font-medium text-slate-400 text-center">PAGE 2</span>
+</div>
+<!-- Page 3 -->
+<div class="relative group cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
+<div class="aspect-[3/4] bg-white rounded shadow-sm p-2 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Thumbnail of document page three with conclusion" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvA2__7KTLANtsyv-_I0W-zS3V5TTqicEtLBPlNbZ3NWCE9M6l37M9V2WI0eOWybAftzVDtwDcvimtnfk7i9wZH5tj2lzNkJBLubtMyJ7iVSpTGh5MLYfKJRtgmO6NKXY7qeq9yHoGvhMREr4914PEbPP3oZBU5EFtR9YOy1xAqQa7YWedrVlk1OD6_Nryfu5P2tk0fTDLpM8DkA6Dzcf7A8ROP2188wGa2U8Dh_p8ytvdpBwOvvlw5D7VMcNM9jweiUqhfoCXbQY"/>
+</div>
+<span class="block mt-2 text-[10px] font-medium text-slate-400 text-center">PAGE 3</span>
+</div>
+</div>
+</div>
+<div class="mt-auto p-4 border-t border-slate-200/50">
+<button class="w-full py-2 flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest text-primary border border-primary/20 bg-primary/5 rounded-lg hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span> Add Page
+                </button>
+</div>
+</aside>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 bg-surface relative flex flex-col items-center overflow-y-auto p-12">
+<!-- Precision Floating Bar -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-40 glass-toolbar px-4 py-2 rounded-full flex items-center gap-2 shadow-xl border border-white/40">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-bright text-on-surface-variant transition-transform hover:scale-110">
+<span class="material-symbols-outlined">near_me</span>
+</button>
+<div class="w-px h-6 bg-slate-300 mx-1"></div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-white transition-transform hover:scale-110 shadow-md">
+<span class="material-symbols-outlined">text_fields</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-bright text-on-surface-variant transition-transform hover:scale-110">
+<span class="material-symbols-outlined">draw</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-bright text-on-surface-variant transition-transform hover:scale-110">
+<span class="material-symbols-outlined">ink_highlighter</span>
+</button>
+<div class="w-px h-6 bg-slate-300 mx-1"></div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-bright text-on-surface-variant transition-transform hover:scale-110">
+<span class="material-symbols-outlined">add_comment</span>
+</button>
+</div>
+<!-- PDF Page Rendering -->
+<div class="w-full max-w-4xl aspect-[1/1.414] bg-surface-container-lowest canvas-shadow relative p-16 selection:bg-primary/20">
+<div class="mb-12">
+<h1 class="text-3xl font-extrabold tracking-tight text-on-surface mb-2">Quarterly Financial Performance</h1>
+<p class="text-sm text-on-surface-variant">Fiscal Year 2024 • Prepared by Strategic Ops</p>
+</div>
+<div class="space-y-6 text-on-surface leading-relaxed text-lg">
+<p>Based on our preliminary analysis, the growth trajectory for Q4 has exceeded previous expectations by 14%. This shift is largely attributed to the successful integration of our new cloud-based ecosystem which streamlined multi-regional deployments.</p>
+<!-- Yellow Highlight Annotation -->
+<p class="relative">
+<span class="bg-yellow-200/60 px-1 rounded">Our core infrastructure projects reached completion three weeks ahead of schedule.</span> This acceleration allowed the engineering team to pivot towards long-term optimization strategies earlier than anticipated in the initial project roadmap.
+                    </p>
+<div class="py-4">
+<h2 class="text-xl font-bold mb-3">Key Strategic Initiatives</h2>
+<ul class="list-disc pl-5 space-y-2">
+<li>Enhanced customer data privacy protocols</li>
+<!-- Blue Underline Annotation -->
+<li class="inline-block border-b-2 border-primary">Expansion into emerging Southeast Asian markets</li>
+<li>Optimization of supply chain logistics using predictive AI</li>
+</ul>
+</div>
+<!-- Active Text Box Annotation -->
+<div class="absolute top-[50%] right-[10%] w-64 p-4 border-2 border-primary bg-white shadow-lg rounded-lg z-10">
+<div class="flex items-center gap-1 mb-2">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="text-[10px] font-bold text-primary uppercase">Editing Text</span>
+</div>
+<p class="text-sm focus:outline-none" contenteditable="true">Drafting the 2025 forecast based on these results. Initial data suggests a 12% rise.</p>
+<div class="absolute -left-1 top-1/2 -translate-y-1/2 w-1 h-8 bg-primary animate-pulse"></div>
+</div>
+<!-- Comment Bubble Annotation -->
+<div class="absolute -right-8 top-[35%] cursor-pointer group">
+<div class="bg-tertiary text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</div>
+<div class="absolute left-12 top-0 w-48 bg-white p-3 rounded-xl shadow-xl border border-slate-100 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+<p class="text-[11px] font-bold text-tertiary mb-1">Sarah Jenkins</p>
+<p class="text-[12px] text-slate-600">Should we verify these Q4 numbers with the audit team?</p>
+</div>
+</div>
+</div>
+<!-- Page Footer Indicator -->
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2">
+<span class="text-[10px] font-bold tracking-widest text-slate-300 uppercase">Page 1 of 20 • Confidential</span>
+</div>
+</div>
+</main>
+<!-- Right SideNavBar (Properties) -->
+<aside class="flex flex-col h-full sticky right-0 overflow-y-auto w-72 border-l border-slate-200/50 bg-slate-50">
+<div class="p-5">
+<div class="mb-8">
+<h3 class="text-sm font-semibold text-on-surface">Properties</h3>
+<p class="text-[11px] text-on-surface-variant">Contextual Tools for Text</p>
+</div>
+<div class="space-y-6">
+<div>
+<label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Typography</label>
+<div class="bg-white rounded-lg border border-slate-200 p-1">
+<div class="flex items-center justify-between p-2 hover:bg-slate-50 rounded cursor-pointer transition-colors">
+<span class="text-sm font-medium">Inter</span>
+<span class="material-symbols-outlined text-slate-400 text-sm">unfold_more</span>
+</div>
+</div>
+<div class="mt-2 grid grid-cols-2 gap-2">
+<div class="bg-white rounded-lg border border-slate-200 p-2 flex items-center justify-between cursor-pointer">
+<span class="text-xs font-medium">Regular</span>
+<span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+</div>
+<div class="bg-white rounded-lg border border-slate-200 p-2 flex items-center justify-between cursor-pointer">
+<span class="text-xs font-medium">14 pt</span>
+<span class="material-symbols-outlined text-slate-400 text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Styling</label>
+<div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200">
+<button class="flex-1 aspect-square flex items-center justify-center hover:bg-slate-100 rounded text-on-surface">
+<span class="material-symbols-outlined text-xl">format_bold</span>
+</button>
+<button class="flex-1 aspect-square flex items-center justify-center hover:bg-slate-100 rounded text-on-surface">
+<span class="material-symbols-outlined text-xl">format_italic</span>
+</button>
+<button class="flex-1 aspect-square flex items-center justify-center hover:bg-slate-100 rounded text-on-surface">
+<span class="material-symbols-outlined text-xl">format_underlined</span>
+</button>
+<button class="flex-1 aspect-square flex items-center justify-center hover:bg-slate-100 rounded text-on-surface">
+<span class="material-symbols-outlined text-xl">format_align_left</span>
+</button>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Color</label>
+<div class="flex items-center justify-between bg-white p-2 rounded-lg border border-slate-200">
+<div class="flex items-center gap-2">
+<div class="w-5 h-5 rounded bg-primary"></div>
+<span class="text-xs font-medium">Primary Blue</span>
+</div>
+<span class="text-[10px] text-slate-400">#0053DB</span>
+</div>
+</div>
+<div class="pt-6 border-t border-slate-200">
+<label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-3">Annotation Metadata</label>
+<div class="bg-surface-container-high/50 p-3 rounded-lg space-y-2">
+<div class="flex justify-between">
+<span class="text-[10px] text-on-surface-variant">Created</span>
+<span class="text-[10px] font-medium">2 mins ago</span>
+</div>
+<div class="flex justify-between">
+<span class="text-[10px] text-on-surface-variant">Author</span>
+<span class="text-[10px] font-medium">Admin User</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-auto p-5 space-y-3">
+<button class="w-full py-2 bg-surface-container-high text-on-surface text-xs font-semibold rounded-lg hover:bg-slate-200 transition-opacity active:opacity-80">
+                    Reset to Default
+                </button>
+<button class="w-full py-2 text-error text-xs font-semibold rounded-lg hover:bg-error/10 transition-colors">
+                    Delete Element
+                </button>
+</div>
+</aside>
+</div>
+</body></html>

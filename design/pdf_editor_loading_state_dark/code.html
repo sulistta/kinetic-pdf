@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KineticPDF | Processing Document</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-container": "#002150",
+              "secondary-fixed": "#c7cfff",
+              "on-secondary": "#00175f",
+              "on-surface": "#dee5ff",
+              "on-secondary-fixed-variant": "#2d48ac",
+              "secondary-container": "#213da1",
+              "error": "#ff716c",
+              "surface-container-lowest": "#000000",
+              "tertiary-dim": "#e28ce9",
+              "secondary-dim": "#8097ff",
+              "primary": "#85adff",
+              "primary-fixed": "#6e9fff",
+              "surface": "#060e20",
+              "outline": "#6d758c",
+              "on-tertiary-container": "#5e106a",
+              "surface-container": "#0f1930",
+              "secondary": "#8097ff",
+              "error-dim": "#d7383b",
+              "primary-dim": "#699cff",
+              "tertiary": "#fbabff",
+              "background": "#060e20",
+              "on-primary-fixed-variant": "#002a62",
+              "on-primary": "#002c66",
+              "surface-container-high": "#141f38",
+              "primary-fixed-dim": "#5391ff",
+              "on-tertiary": "#691d74",
+              "on-error": "#490006",
+              "inverse-on-surface": "#4d556b",
+              "tertiary-container": "#f199f7",
+              "primary-container": "#6e9fff",
+              "surface-dim": "#060e20",
+              "on-background": "#dee5ff",
+              "inverse-primary": "#005bc4",
+              "surface-container-low": "#091328",
+              "on-secondary-fixed": "#00278f",
+              "surface-variant": "#192540",
+              "error-container": "#9f0519",
+              "outline-variant": "#40485d",
+              "on-tertiary-fixed": "#3e0047",
+              "secondary-fixed-dim": "#b4c1ff",
+              "surface-tint": "#85adff",
+              "tertiary-fixed-dim": "#e28ce9",
+              "on-primary-fixed": "#000000",
+              "on-error-container": "#ffa8a3",
+              "surface-bright": "#1f2b49",
+              "inverse-surface": "#faf8ff",
+              "on-surface-variant": "#a3aac4",
+              "surface-container-highest": "#192540",
+              "on-tertiary-fixed-variant": "#681c73",
+              "tertiary-fixed": "#f199f7",
+              "on-secondary-container": "#c5ceff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .loading-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(133, 173, 255, 0.1), transparent);
+            background-size: 200% 100%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#091328]/80 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#85adff] font-headline">KineticPDF</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-[#a3aac4] hover:text-[#dee5ff] font-['Inter'] tracking-tight text-sm" href="#">File</a>
+<a class="text-[#a3aac4] hover:text-[#dee5ff] font-['Inter'] tracking-tight text-sm" href="#">Edit</a>
+<a class="text-[#a3aac4] hover:text-[#dee5ff] font-['Inter'] tracking-tight text-sm" href="#">View</a>
+<a class="text-[#a3aac4] hover:text-[#dee5ff] font-['Inter'] tracking-tight text-sm" href="#">Insert</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 mr-4 border-r border-outline-variant/15 pr-4">
+<button class="p-2 text-[#a3aac4] hover:bg-[#1f2b49] rounded-md transition-colors">
+<span class="material-symbols-outlined">undo</span>
+</button>
+<button class="p-2 text-[#a3aac4] hover:bg-[#1f2b49] rounded-md transition-colors">
+<span class="material-symbols-outlined">redo</span>
+</button>
+<button class="p-2 text-[#a3aac4] hover:bg-[#1f2b49] rounded-md transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+<button class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-md font-medium text-sm transition-transform active:scale-95">Save</button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-md font-bold text-sm transition-transform active:scale-95">Export</button>
+</div>
+</nav>
+<!-- SideNavBar (Left) - Suppressed items for loading state focus -->
+<aside class="h-screen w-64 fixed left-0 top-16 bg-[#091328] flex flex-col py-4 border-r border-[#40485d]/15">
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">description</span>
+</div>
+<div>
+<h3 class="text-[#dee5ff] font-semibold font-['Inter'] text-sm">Project Alpha</h3>
+<p class="text-[#a3aac4] text-xs">v1.0.4</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="text-[#a3aac4] mx-2 rounded-md flex items-center gap-3 px-4 py-2 opacity-50">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-['Inter'] text-sm font-medium">Thumbnails</span>
+</div>
+<div class="text-[#a3aac4] mx-2 rounded-md flex items-center gap-3 px-4 py-2 opacity-50">
+<span class="material-symbols-outlined">format_list_bulleted</span>
+<span class="font-['Inter'] text-sm font-medium">Outline</span>
+</div>
+<div class="text-[#a3aac4] mx-2 rounded-md flex items-center gap-3 px-4 py-2 opacity-50">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-['Inter'] text-sm font-medium">Bookmarks</span>
+</div>
+<div class="text-[#a3aac4] mx-2 rounded-md flex items-center gap-3 px-4 py-2 opacity-50">
+<span class="material-symbols-outlined">sticky_note_2</span>
+<span class="font-['Inter'] text-sm font-medium">Annotations</span>
+</div>
+</nav>
+<div class="mt-auto px-2 space-y-1 border-t border-outline-variant/15 pt-4">
+<div class="text-[#a3aac4] hover:bg-[#141f38] mx-2 rounded-md flex items-center gap-3 px-4 py-2 cursor-pointer transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-sm font-medium">Settings</span>
+</div>
+<div class="text-[#a3aac4] hover:bg-[#141f38] mx-2 rounded-md flex items-center gap-3 px-4 py-2 cursor-pointer transition-colors">
+<span class="material-symbols-outlined">help</span>
+<span class="font-['Inter'] text-sm font-medium">Help</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas (The Architectural Void) -->
+<main class="ml-64 mr-72 mt-16 min-h-[calc(100vh-4rem)] relative overflow-hidden flex items-center justify-center p-12">
+<!-- Background Texture -->
+<div class="absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_50%,_rgba(33,61,161,0.08)_0%,_rgba(6,14,32,1)_70%)]"></div>
+<!-- Loading State Card -->
+<div class="relative z-10 w-full max-w-2xl">
+<div class="bg-surface-container rounded-xl shadow-2xl p-10 border border-outline-variant/10 backdrop-blur-md">
+<div class="flex flex-col items-center text-center mb-12">
+<!-- Custom Spinner/Indicator -->
+<div class="relative w-20 h-20 mb-8">
+<div class="absolute inset-0 rounded-full border-4 border-primary/10"></div>
+<div class="absolute inset-0 rounded-full border-4 border-t-primary border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
+<div class="absolute inset-4 rounded-full bg-primary/5 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</div>
+<h1 class="text-3xl font-headline font-extrabold tracking-tight text-on-surface mb-3">Processing your document...</h1>
+<p class="text-on-surface-variant max-w-md mx-auto leading-relaxed">Optimizing layers and rendering high-fidelity previews for a seamless editing experience.</p>
+</div>
+<!-- Progress Bar Container -->
+<div class="mb-10">
+<div class="flex justify-between items-end mb-2">
+<span class="text-xs font-label uppercase tracking-widest text-primary font-bold">Progress</span>
+<span class="text-xs font-label text-on-surface-variant">68% Complete</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[68%] rounded-full relative">
+<div class="absolute inset-0 loading-shimmer animate-[shimmer_2s_infinite]"></div>
+</div>
+</div>
+</div>
+<!-- Checklist -->
+<div class="space-y-4">
+<!-- Status Item: Completed -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg transition-all border border-transparent hover:border-outline-variant/10">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="text-on-surface font-medium text-sm">File Uploaded</span>
+</div>
+<span class="text-xs font-label text-primary font-bold uppercase tracking-wider">Success</span>
+</div>
+<!-- Status Item: Active -->
+<div class="flex items-center justify-between p-4 bg-surface-container-high rounded-lg border border-primary/20 shadow-lg shadow-primary/5">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-sm animate-pulse">sync</span>
+</div>
+<span class="text-on-surface font-semibold text-sm">Processing Fonts</span>
+</div>
+<div class="flex gap-1">
+<div class="w-1 h-1 bg-primary rounded-full animate-bounce"></div>
+<div class="w-1 h-1 bg-primary rounded-full animate-bounce [animation-delay:0.2s]"></div>
+<div class="w-1 h-1 bg-primary rounded-full animate-bounce [animation-delay:0.4s]"></div>
+</div>
+</div>
+<!-- Status Item: Pending -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low/50 rounded-lg opacity-60">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-outline text-sm">hourglass_empty</span>
+</div>
+<span class="text-on-surface-variant font-medium text-sm">Ready to Edit</span>
+</div>
+<span class="text-xs font-label text-outline uppercase tracking-wider">Pending</span>
+</div>
+</div>
+<!-- Footer Tip -->
+<div class="mt-10 pt-8 border-t border-outline-variant/10 flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary text-xl">lightbulb</span>
+<p class="text-xs text-on-surface-variant leading-relaxed italic">
+<span class="text-tertiary font-semibold not-italic">Pro Tip:</span> Large documents with complex vector paths may take a few extra moments to optimize for GPU acceleration.
+                    </p>
+</div>
+</div>
+</div>
+</main>
+<!-- SideNavBar (Right) - Property Inspector Skeleton -->
+<aside class="h-screen w-72 fixed right-0 top-16 bg-[#091328] flex flex-col border-l border-[#40485d]/15">
+<div class="p-6 border-b border-outline-variant/10">
+<span class="text-[#dee5ff] uppercase tracking-widest text-xs font-semibold">Properties</span>
+<p class="text-[#a3aac4] text-[10px] mt-1">Selection: Text Block</p>
+</div>
+<div class="p-6 space-y-8">
+<!-- Loading Skeletons for Properties -->
+<div class="space-y-3">
+<div class="h-3 w-1/3 bg-surface-container-highest rounded animate-pulse"></div>
+<div class="h-10 w-full bg-surface-container-low rounded animate-pulse"></div>
+</div>
+<div class="space-y-3">
+<div class="h-3 w-1/4 bg-surface-container-highest rounded animate-pulse"></div>
+<div class="grid grid-cols-2 gap-2">
+<div class="h-10 w-full bg-surface-container-low rounded animate-pulse"></div>
+<div class="h-10 w-full bg-surface-container-low rounded animate-pulse"></div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="h-3 w-1/2 bg-surface-container-highest rounded animate-pulse"></div>
+<div class="h-24 w-full bg-surface-container-low rounded animate-pulse"></div>
+</div>
+</div>
+</aside>
+<!-- Content Spotlight (Subtle Gradient Glow) -->
+<div class="fixed bottom-0 left-0 w-full h-1/3 pointer-events-none z-0 bg-gradient-to-t from-primary/5 to-transparent"></div>
+</body></html>

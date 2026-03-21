@@ -1,0 +1,277 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-primary-container": "#002150",
+            "secondary-fixed": "#c7cfff",
+            "on-secondary": "#00175f",
+            "on-surface": "#dee5ff",
+            "on-secondary-fixed-variant": "#2d48ac",
+            "secondary-container": "#213da1",
+            "error": "#ff716c",
+            "surface-container-lowest": "#000000",
+            "tertiary-dim": "#e28ce9",
+            "secondary-dim": "#8097ff",
+            "primary": "#85adff",
+            "primary-fixed": "#6e9fff",
+            "surface": "#060e20",
+            "outline": "#6d758c",
+            "on-tertiary-container": "#5e106a",
+            "surface-container": "#0f1930",
+            "secondary": "#8097ff",
+            "error-dim": "#d7383b",
+            "primary-dim": "#699cff",
+            "tertiary": "#fbabff",
+            "background": "#060e20",
+            "on-primary-fixed-variant": "#002a62",
+            "on-primary": "#002c66",
+            "surface-container-high": "#141f38",
+            "primary-fixed-dim": "#5391ff",
+            "on-tertiary": "#691d74",
+            "on-error": "#490006",
+            "inverse-on-surface": "#4d556b",
+            "tertiary-container": "#f199f7",
+            "primary-container": "#6e9fff",
+            "surface-dim": "#060e20",
+            "on-background": "#dee5ff",
+            "inverse-primary": "#005bc4",
+            "surface-container-low": "#091328",
+            "on-secondary-fixed": "#00278f",
+            "surface-variant": "#192540",
+            "error-container": "#9f0519",
+            "outline-variant": "#40485d",
+            "on-tertiary-fixed": "#3e0047",
+            "secondary-fixed-dim": "#b4c1ff",
+            "surface-tint": "#85adff",
+            "tertiary-fixed-dim": "#e28ce9",
+            "on-primary-fixed": "#000000",
+            "on-error-container": "#ffa8a3",
+            "surface-bright": "#1f2b49",
+            "inverse-surface": "#faf8ff",
+            "on-surface-variant": "#a3aac4",
+            "surface-container-highest": "#192540",
+            "on-tertiary-fixed-variant": "#681c73",
+            "tertiary-fixed": "#f199f7",
+            "on-secondary-container": "#c5ceff"
+          },
+          fontFamily: {
+            "headline": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; background-color: #060e20; color: #dee5ff; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .glass-effect { backdrop-filter: blur(20px); }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-[#091328]/80 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-[#85adff]">KineticPDF</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-['Inter'] tracking-tight text-[#dee5ff] text-[#85adff] border-b-2 border-[#85adff] pb-1" href="#">File</a>
+<a class="font-['Inter'] tracking-tight text-[#dee5ff] text-[#a3aac4] hover:text-[#dee5ff] transition-colors duration-200" href="#">Edit</a>
+<a class="font-['Inter'] tracking-tight text-[#dee5ff] text-[#a3aac4] hover:text-[#dee5ff] transition-colors duration-200" href="#">View</a>
+<a class="font-['Inter'] tracking-tight text-[#dee5ff] text-[#a3aac4] hover:text-[#dee5ff] transition-colors duration-200" href="#">Insert</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 mr-4 border-r border-outline-variant/15 pr-4">
+<button class="p-2 text-[#a3aac4] hover:bg-[#1f2b49] rounded-md transition-all active:scale-95"><span class="material-symbols-outlined">undo</span></button>
+<button class="p-2 text-[#a3aac4] hover:bg-[#1f2b49] rounded-md transition-all active:scale-95"><span class="material-symbols-outlined">redo</span></button>
+<button class="p-2 text-[#a3aac4] hover:bg-[#1f2b49] rounded-md transition-all active:scale-95"><span class="material-symbols-outlined">share</span></button>
+</div>
+<button class="px-4 py-1.5 text-sm font-medium text-[#dee5ff] hover:bg-[#1f2b49] rounded-md transition-all">Save</button>
+<button class="px-4 py-1.5 text-sm font-bold bg-[#85adff] text-[#002c66] rounded-md hover:bg-[#6e9fff] transition-all active:scale-95">Export</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 bg-surface-container-highest flex items-center justify-center">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="User avatar placeholder image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjfmic5zV0XaEKF2sxx6xSUIUghs2QRv3KlaAwIONzwRBQbYAhO9FvWy-tGpOF8-n2je3EUr9yaF6dvjcc3FTeaksUboPKI68DldQvQvUPQqoL7uFNYpl5lDYsgpn5punl2tslNg7vxlS_R_8-Gm3bcEgtcggr2WZ-yzS6zr1JVB6U3hsCsYYKA_W5NEzGj4SgF0WH6igKKjdJ3_DmAG7KrJ-9mg6KCzspLjfF1AuNk01puPUZSjj9cZ6vgQau_DCH6Ruco2qZnZc"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar Left (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-16 bg-[#091328] flex flex-col py-4 border-r border-[#40485d]/15 hidden lg:flex">
+<div class="px-4 mb-6">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">auto_stories</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[#dee5ff] font-semibold font-['Inter'] text-sm">Project Alpha</span>
+<span class="text-[#a3aac4] text-[10px]">v1.0.4</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="font-['Inter'] text-sm font-medium text-[#a3aac4] hover:bg-[#141f38] mx-2 rounded-md flex items-center gap-3 px-3 py-2 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">grid_view</span>Thumbnails
+      </div>
+<div class="font-['Inter'] text-sm font-medium text-[#a3aac4] hover:bg-[#141f38] mx-2 rounded-md flex items-center gap-3 px-3 py-2 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">format_list_bulleted</span>Outline
+      </div>
+<div class="font-['Inter'] text-sm font-medium text-[#a3aac4] hover:bg-[#141f38] mx-2 rounded-md flex items-center gap-3 px-3 py-2 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">bookmark</span>Bookmarks
+      </div>
+<div class="font-['Inter'] text-sm font-medium text-[#a3aac4] hover:bg-[#141f38] mx-2 rounded-md flex items-center gap-3 px-3 py-2 cursor-pointer transition-all duration-200">
+<span class="material-symbols-outlined">sticky_note_2</span>Annotations
+      </div>
+</nav>
+<div class="mt-auto px-4 pb-4">
+<button class="w-full py-2 bg-secondary-container text-on-secondary-container rounded-md flex items-center justify-center gap-2 text-sm font-medium mb-4 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-sm">add</span> Add Page
+      </button>
+<div class="space-y-1 pt-4 border-t border-outline-variant/15">
+<div class="font-['Inter'] text-sm font-medium text-[#a3aac4] hover:bg-[#141f38] mx-[-8px] rounded-md flex items-center gap-3 px-3 py-2 cursor-pointer">
+<span class="material-symbols-outlined">settings</span>Settings
+        </div>
+<div class="font-['Inter'] text-sm font-medium text-[#a3aac4] hover:bg-[#141f38] mx-[-8px] rounded-md flex items-center gap-3 px-3 py-2 cursor-pointer">
+<span class="material-symbols-outlined">help</span>Help
+        </div>
+</div>
+</div>
+</aside>
+<!-- SideNavBar Right (Shared Component: Properties) -->
+<aside class="h-screen w-72 fixed right-0 top-16 bg-[#091328] flex flex-col border-l border-[#40485d]/15 hidden xl:flex">
+<div class="p-6 border-b border-outline-variant/15">
+<span class="text-[#dee5ff] uppercase tracking-widest text-xs font-['Inter']">Properties</span>
+<p class="text-[#a3aac4] text-xs mt-1">Selection: Text Block</p>
+</div>
+<div class="flex-1 font-['Inter'] text-sm overflow-y-auto">
+<div class="px-6 py-4 flex items-center justify-between text-[#a3aac4] hover:text-[#dee5ff] hover:bg-[#141f38] cursor-pointer transition-all">
+<div class="flex items-center gap-3"><span class="material-symbols-outlined">text_fields</span> Typography</div>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+</div>
+<div class="px-6 py-4 flex items-center justify-between text-[#a3aac4] hover:text-[#dee5ff] hover:bg-[#141f38] cursor-pointer transition-all">
+<div class="flex items-center gap-3"><span class="material-symbols-outlined">format_paint</span> Styling</div>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+</div>
+<div class="px-6 py-4 border-l-4 border-[#85adff] bg-[#0f1930] text-[#85adff] flex items-center justify-between cursor-pointer transition-all">
+<div class="flex items-center gap-3"><span class="material-symbols-outlined">palette</span> Colors</div>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+</div>
+<div class="px-6 py-4 flex items-center justify-between text-[#a3aac4] hover:text-[#dee5ff] hover:bg-[#141f38] cursor-pointer transition-all">
+<div class="flex items-center gap-3"><span class="material-symbols-outlined">info</span> Metadata</div>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+</div>
+<div class="px-6 py-4 flex items-center justify-between text-[#a3aac4] hover:text-[#dee5ff] hover:bg-[#141f38] cursor-pointer transition-all">
+<div class="flex items-center gap-3"><span class="material-symbols-outlined">layers</span> Layers</div>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-16 lg:pl-64 xl:pr-72 min-h-screen">
+<div class="max-w-4xl mx-auto px-8 py-20 flex flex-col items-center justify-center min-h-[calc(100vh-64px)]">
+<!-- Editorial Headline Moment -->
+<div class="text-center mb-12">
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-surface mb-4">
+          Unleash <span class="text-primary italic">Precision</span> Editing
+        </h1>
+<p class="text-on-surface-variant max-w-lg mx-auto text-lg">
+          Your creative workspace is empty and ready. Drop your masterpiece and let's get started.
+        </p>
+</div>
+<!-- Main Upload Area (The "Content Spotlight") -->
+<div class="w-full relative group">
+<!-- Accent Glow -->
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-tertiary/20 rounded-xl blur-2xl opacity-50 group-hover:opacity-100 transition duration-500"></div>
+<div class="relative bg-surface-container rounded-xl border-2 border-dashed border-outline-variant/30 hover:border-primary/50 transition-all duration-300 flex flex-col items-center justify-center p-16 overflow-hidden">
+<div class="w-24 h-24 bg-surface-container-high rounded-full flex items-center justify-center mb-8 relative">
+<div class="absolute inset-0 bg-primary/5 rounded-full animate-pulse"></div>
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+</div>
+<h3 class="text-2xl font-bold text-on-surface mb-2">Ready to edit?</h3>
+<p class="text-on-surface-variant text-center mb-8 max-w-sm">
+            Drag and drop your PDF here or click to upload from your local directory.
+          </p>
+<button class="px-8 py-3 bg-primary text-on-primary rounded-md font-bold text-lg hover:bg-primary-dim transition-all active:scale-95 flex items-center gap-2 shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined">file_open</span>
+            Browse Files
+          </button>
+<!-- File Requirements -->
+<div class="mt-12 flex flex-wrap justify-center gap-8 border-t border-outline-variant/15 pt-8 w-full max-w-xl">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-xl">file_present</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest font-bold">Max Size</span>
+<span class="text-sm font-medium text-on-surface">500MB</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-xl">description</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest font-bold">Formats</span>
+<span class="text-sm font-medium text-on-surface">PDF / DOCX</span>
+</div>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-xl">encrypted</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-widest font-bold">Encryption</span>
+<span class="text-sm font-medium text-on-surface">AES-256</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Info / CTA Section (Bento Inspired) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full mt-12">
+<div class="bg-surface-container-low p-6 rounded-lg flex items-start gap-4 hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary">history</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Recent Work</h4>
+<p class="text-sm text-on-surface-variant">Access your last 10 edited documents instantly from cloud storage.</p>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg flex items-start gap-4 hover:bg-surface-container transition-colors">
+<div class="w-12 h-12 rounded-lg bg-tertiary-container/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary-dim">bolt</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Batch Processing</h4>
+<p class="text-sm text-on-surface-variant">Convert or optimize multiple files simultaneously with our pro pipeline.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation Bar (Shared Component Strategy) -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-[#091328]/95 backdrop-blur-xl h-16 flex items-center justify-around border-t border-outline-variant/15 z-50">
+<button class="flex flex-col items-center gap-1 text-[#85adff]">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Tools</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#a3aac4]">
+<span class="material-symbols-outlined">description</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Files</span>
+</button>
+<div class="-mt-8 w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg shadow-primary/40">
+<span class="material-symbols-outlined text-3xl">add</span>
+</div>
+<button class="flex flex-col items-center gap-1 text-[#a3aac4]">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Config</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#a3aac4]">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] uppercase font-bold tracking-tighter">Profile</span>
+</button>
+</div>
+</body></html>

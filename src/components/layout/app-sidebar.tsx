@@ -57,7 +57,8 @@ export default function AppSidebar() {
   const { isOpen } = useMediaQuery();
 
   const router = useRouter();
-  const handleSwitchTenant = (_tenantId: string) => {
+  const handleSwitchTenant = (tenantId: string) => {
+    void tenantId;
     // Tenant switching functionality would be implemented here
   };
 

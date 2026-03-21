@@ -5,6 +5,45 @@ body {
 :root {
   --font-sans: var(--font-inter);
   --header-height: calc(var(--spacing) * 12 + 1px);
+  --editor-bg: #f8f9fa;
+  --editor-surface: #ffffff;
+  --editor-surface-low: #f1f4f6;
+  --editor-surface-high: #dbe4e7;
+  --editor-sidebar: #f1f4f6;
+  --editor-canvas: #ffffff;
+  --editor-topbar: rgba(255, 255, 255, 0.86);
+  --editor-toolbar: rgba(219, 228, 231, 0.82);
+  --editor-text: #2b3437;
+  --editor-muted: #586064;
+  --editor-accent: #0053db;
+  --editor-accent-strong: #0048c1;
+  --editor-accent-contrast: #f8f7ff;
+  --editor-outline: rgba(115, 124, 127, 0.18);
+  --editor-outline-strong: rgba(0, 83, 219, 0.3);
+  --editor-glow: rgba(0, 83, 219, 0.1);
+  --editor-shadow: 0 20px 45px rgba(43, 52, 55, 0.08);
+  --editor-canvas-shadow: 0 24px 60px rgba(43, 52, 55, 0.08);
+}
+
+.dark {
+  --editor-bg: #060e20;
+  --editor-surface: #0f1930;
+  --editor-surface-low: #091328;
+  --editor-surface-high: #192540;
+  --editor-sidebar: #091328;
+  --editor-canvas: #ffffff;
+  --editor-topbar: rgba(9, 19, 40, 0.8);
+  --editor-toolbar: rgba(20, 31, 56, 0.86);
+  --editor-text: #dee5ff;
+  --editor-muted: #a3aac4;
+  --editor-accent: #85adff;
+  --editor-accent-strong: #6e9fff;
+  --editor-accent-contrast: #002c66;
+  --editor-outline: rgba(64, 72, 93, 0.42);
+  --editor-outline-strong: rgba(133, 173, 255, 0.34);
+  --editor-glow: rgba(133, 173, 255, 0.18);
+  --editor-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+  --editor-canvas-shadow: 0 30px 80px rgba(0, 0, 0, 0.42);
 }
 
 .theme-scaled {
@@ -101,5 +140,79 @@ body {
   [data-slot='toggle-group'],
   [data-slot='toggle-group-item'] {
     @apply !rounded-none !shadow-none;
+  }
+}
+
+@theme inline {
+  --color-editor-bg: var(--editor-bg);
+  --color-editor-surface: var(--editor-surface);
+  --color-editor-surface-low: var(--editor-surface-low);
+  --color-editor-surface-high: var(--editor-surface-high);
+  --color-editor-sidebar: var(--editor-sidebar);
+  --color-editor-canvas: var(--editor-canvas);
+  --color-editor-topbar: var(--editor-topbar);
+  --color-editor-toolbar: var(--editor-toolbar);
+  --color-editor-text: var(--editor-text);
+  --color-editor-muted: var(--editor-muted);
+  --color-editor-accent: var(--editor-accent);
+  --color-editor-accent-strong: var(--editor-accent-strong);
+  --color-editor-accent-contrast: var(--editor-accent-contrast);
+  --color-editor-outline: var(--editor-outline);
+  --color-editor-outline-strong: var(--editor-outline-strong);
+}
+
+@layer utilities {
+  .editor-shell {
+    background:
+      radial-gradient(circle at top left, var(--editor-glow), transparent 34%),
+      radial-gradient(circle at 85% 18%, var(--editor-glow), transparent 26%),
+      var(--editor-bg);
+  }
+
+  .editor-gradient {
+    background-image: linear-gradient(
+      135deg,
+      var(--editor-accent) 0%,
+      var(--editor-accent-strong) 100%
+    );
+  }
+
+  .editor-soft-shadow {
+    box-shadow: var(--editor-shadow);
+  }
+
+  .editor-canvas-shadow {
+    box-shadow: var(--editor-canvas-shadow);
+  }
+
+  .editor-floating-toolbar {
+    background: var(--editor-toolbar);
+    backdrop-filter: blur(20px);
+  }
+
+  .editor-noise {
+    background-image:
+      radial-gradient(circle at top left, var(--editor-glow), transparent 26%),
+      radial-gradient(circle at bottom left, var(--editor-glow), transparent 22%),
+      radial-gradient(circle at 80% 20%, var(--editor-glow), transparent 20%);
+    pointer-events: none;
+  }
+
+  .editor-scrollbar {
+    scrollbar-color: var(--editor-muted) transparent;
+  }
+
+  .editor-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .editor-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .editor-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--editor-muted);
+    border-radius: 9999px;
   }
 }

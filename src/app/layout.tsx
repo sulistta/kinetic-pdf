@@ -7,16 +7,18 @@ import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
 import NextTopLoader from 'nextjs-toploader';
 import './globals.css';
-import './theme.css';
 
 const META_THEME_COLORS = {
-  light: '#ffffff',
-  dark: '#09090b'
+  light: '#f8f9fa',
+  dark: '#060e20'
 };
 
 export const metadata: Metadata = {
-  title: 'Next Shadcn',
-  description: 'Basic dashboard with Next.js and Shadcn'
+  title: {
+    default: 'KineticPDF',
+    template: '%s | KineticPDF'
+  },
+  description: 'Editorial PDF editor workspace built with Next.js and Tauri.'
 };
 
 export const viewport: Viewport = {
